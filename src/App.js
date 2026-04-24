@@ -1,24 +1,39 @@
-import logo from './logo.svg';
 import './App.css';
+import TodoList from './TodoList';
+import {TodoContext} from './TodoContext';
+import { useState } from 'react';
+
+import { createTheme } from '@mui/material/styles';
+import { ThemeProvider } from '@mui/material/styles';
+import SnackProvider from './SnackBarContext';
+let todos = [];
 
 function App() {
+  
+ const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#ff0707", // الأزرق
+    },
+
+  },
+});
+
+
+
+  let [Alltodos,setAllTodos] = useState(todos);
+
   return (
+      <ThemeProvider theme={theme}>
+    <SnackProvider >
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+
+        <TodoContext.Provider value={{Alltodos,setAllTodos} }>
+        <TodoList />
+    </TodoContext.Provider>
+      </div>
+      </SnackProvider>
+      </ThemeProvider>
   );
 }
 

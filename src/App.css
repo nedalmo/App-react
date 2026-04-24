@@ -1,38 +1,87 @@
-.App {
-  text-align: center;
+@font-face {
+  font-family: "nedal-fonts";
+  src: url("/public/fonts/Alexandria-Black.ttf") format("truetype");
+  font-weight: 900;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+@font-face {
+  font-family: "nedal-fonts";
+  src: url("/public/fonts/Alexandria-Bold.ttf") format("truetype");
+  font-weight: 700;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+@font-face {
+  font-family: "nedal-fonts";
+  src: url("/public/fonts/Alexandria-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "nedal-fonts";
+  src: url("/public/fonts/Alexandria-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+}
+body {
+  font-family: "nedal-fonts", sans-serif;
+  background-color: #111e13 !important;
+  direction: rtl ;
+}
+
+.efectebutom{
+  color: white !important;
+  border: 1px solid white !important;
+  gap: 4px;
+}
+
+.efectebutom:nth-child(3){
+  background-color: #5e0000 !important;
+  border: 1px solid #ffffff !important;
+}
+.efectebutom:nth-child(2){
+  background-color: #021a4b !important;
+  border: 1px solid #ffffff !important;
+}
+.AllTodo{
+  padding: 14px !important;
+  transition: all 0.3s ease-in-out;
+}
+.AllTodo:hover{
+  background-color: #07451094 !important;
+  color: white !important;
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  border: 1px solid white !important;
+}
+@media (max-width:568px) {
+  .AllTodo{
+    flex-direction: column !important;
+  }
+  .AllRite{
+    text-align: center !important;
+  }
+  .AreaTodo{
+    max-height: 400px !important;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.inputpross{
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding:0 10px;
+}
+.inputpross input{
+  flex: 1;
+  width: 400px;
+}
+.inputpross button{
+  padding: 10px 40px;
+
 }
 
-.App-link {
-  color: #61dafb;
-}
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.snackBar{
+  background-color: white !important;
 }
